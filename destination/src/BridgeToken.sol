@@ -7,10 +7,10 @@ import "@openzeppelin/contracts/access/AccessControl.sol";
 
 contract BridgeToken is ERC20, ERC20Burnable, AccessControl {
     bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE");
-	address public underlying;
+    address public underlying;
 
     constructor( address _underlying, string memory name, string memory symbol, address admin ) ERC20(name,symbol) {
-		underlying = _underlying;
+        underlying = _underlying;
         _grantRole(DEFAULT_ADMIN_ROLE, admin);
         _grantRole(MINTER_ROLE, admin);
     }
@@ -24,14 +24,12 @@ contract BridgeToken is ERC20, ERC20Burnable, AccessControl {
     }
 
     function burnFrom(address account, uint256 amount) public override {
-		/*
-		   Override OpenZeppelin's burnFrom function to allow the MINTER_ROLE to burn without an allowance
-		*/
-		if( ! hasRole(MINTER_ROLE,msg.sender) ) {
-			_spendAllowance(account, _msgSender(), amount);
-		}
+        /*
+           Override OpenZeppelin's burnFrom function to allow the MINTER_ROLE to burn without an allowance
+        */
+        if( ! hasRole(MINTER_ROLE,msg.sender) ) {
+            _spendAllowance(account, _msgSender(), amount);
+        }
         _burn(account, amount);
     }
 }
-
-
